@@ -1,0 +1,792 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --primary: #fe5933;
+
+  --cta: #2c2c2c;
+  --cta-gold: #fccc41;
+  --radius: 0.625rem;
+  --background: #f9f9f9;
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-cta: var(--cta);
+  --color-cta-gold: var(--cta-gold);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-bricolage: "Bricolage Grotesque", sans-serif;
+  --font-roboto-slab: "Roboto Slab", serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+body {
+  font-family: var(--font-roboto-slab);
+  @apply pt-20 max-sm:pt-16; /* Added padding to account for fixed navbar */
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Consistent font rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  main {
+    @apply mx-auto px-14 flex flex-col gap-8 bg-background h-full max-w-[1400px] pt-10 max-sm:px-2;
+  }
+  h1 {
+    @apply text-3xl font-bold;
+  }
+}
+
+/* OPTIMIZED ANIMATION MIXIN */
+@layer utilities {
+  .smooth-animation {
+    /* Optimized hardware acceleration */
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+
+    /* Consistent font rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+
+    /* Performance optimization */
+    will-change: transform, background-color, box-shadow;
+
+    /* Smooth transitions */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hover-lift {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .hover-lift:hover {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@layer components {
+  .home-section {
+    @apply flex gap-4 justify-between items-start w-full max-lg:flex-col-reverse max-lg:items-center;
+  }
+  .buddies-grid {
+    @apply flex flex-wrap gap-4 w-full max-md:justify-center;
+  }
+
+  .subject-badge {
+    @apply rounded-4xl text-sm px-2 py-1 capitalize;
+    @apply smooth-animation;
+
+    /* Desktop: Initial gray appearance with hover effects */
+    @media (min-width: 768px) {
+      background-color: #f0f0f0;
+      color: #666666;
+      border: 1px solid #d0d0d0;
+    }
+
+    /* Mobile: Static white semi-transparent appearance */
+    @media (max-width: 767px) {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  .buddy-bookmark {
+    @apply px-2 rounded-4xl flex items-center h-full aspect-square cursor-pointer;
+    @apply smooth-animation hover-lift;
+
+    /* Desktop: Initial dark appearance with hover effects */
+    @media (min-width: 768px) {
+      background-color: #1b1a1a;
+      border: 1px solid #d0d0d0;
+    }
+
+    /* Mobile: Static white semi-transparent appearance */
+    @media (max-width: 767px) {
+      background-color: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      /* Remove hover transform on mobile */
+      &:hover {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+  }
+
+  .input {
+    @apply !border-black !bg-white focus-visible:!ring-0 focus-visible:!border-black !w-full;
+  }
+
+  .input-with-hover {
+    @apply !border-black !bg-white focus-visible:!ring-0 focus-visible:!border-black !w-full hover:!border-[#d26805] transition-colors duration-200;
+  }
+  .rounded-border {
+    @apply rounded-4xl border border-black;
+  }
+  .call-to-action-section {
+    @apply bg-slate-800 text-white rounded-4xl px-7 py-10 flex flex-col items-center text-center gap-5 w-1/3 max-lg:w-1/2 max-md:w-full cursor-pointer;
+    @apply smooth-animation hover-lift;
+  }
+  .call-to-action-badge {
+    @apply bg-[#FFDB58] rounded-4xl px-3 py-1.5 text-gray-900;
+  }
+
+  .btn-primary {
+    @apply rounded-xl cursor-pointer px-4 py-2 flex items-center gap-2;
+    @apply smooth-animation;
+
+    /* Desktop: Consistent orange color with only transform on hover */
+    @media (min-width: 768px) {
+      background-color: #d26805;
+      color: white;
+
+      &:hover {
+        transform: translate3d(0, -4px, 0);
+        /* Removed color change - keeping original background and text color */
+        background-color: #d26805;
+        color: white;
+      }
+    }
+
+    /* Mobile: Static white semi-transparent appearance with no hover effects */
+    @media (max-width: 767px) {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: white;
+      /* No hover transform on mobile */
+      &:hover {
+        transform: translate3d(0, 0, 0);
+        background-color: rgba(255, 255, 255, 0.2);
+        color: white;
+      }
+    }
+  }
+
+  .btn-new-buddies {
+    @apply bg-green-600 text-white rounded-xl cursor-pointer px-4 py-2 flex items-center gap-2;
+    @apply smooth-animation hover-lift;
+  }
+
+  /* ENHANCED NAVBAR STYLES */
+  .navbar {
+    @apply flex items-center justify-between mx-auto w-full px-14 py-3 bg-white max-sm:px-4 fixed top-0 left-0 right-0 z-50;
+
+    /* Soft shadow bottom border */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    backdrop-filter: blur(8px);
+    background-color: rgba(255, 255, 255, 0.95);
+  }
+
+  /* ENHANCED NAV ITEMS WITH ROUNDED BOX AND HOVER EFFECTS */
+  .nav-items {
+    @apply px-4 py-2 rounded-xl relative;
+    @apply smooth-animation hover-lift;
+    /* CSS custom property for the buddy color - changed to orange */
+    --buddy-color: #d26805;
+
+    /* Desktop: Initial black and white appearance with hover effects */
+    @media (min-width: 768px) {
+      background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+      border: 1px solid #e0e0e0;
+      color: #333333;
+      &:hover {
+        background: var(--buddy-color);
+        border-color: var(--buddy-color);
+        color: white;
+      }
+    }
+
+    /* Mobile: Default appearance (inactive state) */
+    @media (max-width: 767px) {
+      padding: 0.75rem 0.375rem; /* More compact padding on mobile */
+      background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+      border: 1px solid #e0e0e0;
+      color: #333333;
+      font-size: 0.875rem; /* Slightly smaller text */
+      /* Remove hover transform on mobile */
+      &:hover {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    /* Active state for current page */
+    &.active {
+      background: var(--buddy-color);
+      border-color: var(--buddy-color);
+      color: white;
+      box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+
+      /* On desktop, maintain active state even on hover */
+      @media (min-width: 768px) {
+        &:hover {
+          background: var(--buddy-color);
+          border-color: var(--buddy-color);
+          color: white;
+          box-shadow: 0 6px 16px rgba(255, 107, 53, 0.4);
+        }
+      }
+    }
+  }
+
+  /* NAV CONTAINER FOR ROUNDED BOX EFFECT */
+  .nav-container {
+    @apply flex items-center gap-2 bg-gray-50 rounded-xl p-1;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(4px);
+  }
+
+  /* More compact nav-container on mobile */
+  @media (max-width: 767px) {
+    .nav-container {
+      gap: 0.25rem;
+      padding: 0.125rem;
+    }
+  }
+
+  /* ENHANCED SIGN IN BUTTON */
+  .btn-signin {
+    @apply border border-black rounded-xl px-4 py-2 text-sm font-semibold flex items-center gap-2 cursor-pointer;
+    @apply smooth-animation;
+
+    &:hover {
+      transform: translate3d(0, 0, 0) scale(1.03);
+      background-color: rgba(0, 0, 0, 0.05);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  /* MOBILE RESPONSIVE ADJUSTMENTS */
+  @media (max-width: 640px) {
+    .navbar {
+      @apply py-2;
+    }
+
+    .btn-signin {
+      &:hover {
+        transform: translate3d(0, 0, 0) scale(1.02);
+      }
+    }
+  }
+
+  .buddy-list {
+    @apply rounded-2xl shadow-2xl px-7 pt-7 pb-10 max-lg:w-full bg-white;
+    @apply smooth-animation hover-lift;
+  }
+  .buddy-limit {
+    @apply items-center justify-center flex flex-col gap-4 w-full pt-20 text-center;
+  }
+
+  .buddy-section {
+    @apply border-2 border-slate-800 w-2/3 max-sm:w-full flex flex-col gap-4 justify-center items-center rounded-lg;
+  }
+
+  .buddy-avatar {
+    @apply size-[300px] flex items-center justify-center rounded-lg max-sm:size-[100px] mt-4;
+  }
+  .buddy-lottie {
+    @apply size-[300px] max-sm:size-[100px];
+  }
+
+  .user-section {
+    @apply flex flex-col gap-4 w-1/3 max-sm:w-full max-sm:flex-row;
+  }
+  .user-avatar {
+    @apply border-2 border-black flex flex-col gap-4 items-center rounded-lg py-8 max-sm:hidden;
+  }
+
+  .btn-mic {
+    @apply border-2 border-black rounded-lg flex flex-col gap-2 items-center py-8 max-sm:py-2 cursor-pointer w-full;
+  }
+
+  .transcript {
+    @apply relative flex flex-col gap-4 w-full items-center pt-10 flex-grow overflow-hidden;
+  }
+  .transcript-message {
+    @apply overflow-y-auto w-full flex flex-col gap-4 max-sm:gap-2 pr-2 h-full text-2xl;
+  }
+  .transcript-fade {
+    @apply pointer-events-none absolute bottom-0 left-0 right-0 h-40 max-sm:h-20 bg-gradient-to-t from-background via-background/90 to-transparent z-10;
+  }
+
+  /* New utility classes for Roboto Slab */
+  .font-roboto-slab {
+    font-family: var(--font-roboto-slab);
+  }
+
+  .heading-roboto-slab {
+    font-family: var(--font-roboto-slab);
+    font-weight: 700;
+  }
+
+  .text-roboto-slab {
+    font-family: var(--font-roboto-slab);
+    font-weight: 400;
+  }
+
+  .text-roboto-slab-light {
+    font-family: var(--font-roboto-slab);
+    font-weight: 300;
+  }
+
+  .text-roboto-slab-medium {
+    font-family: var(--font-roboto-slab);
+    font-weight: 500;
+  }
+
+  .text-roboto-slab-bold {
+    font-family: var(--font-roboto-slab);
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer components {
+  /* Compact version of buddy-card with reduced padding and gaps */
+  .buddy-card-compact {
+    @apply flex flex-col rounded-2xl px-3 py-3 gap-0 w-full lg:max-w-[410px] justify-between shadow-xl;
+    @apply smooth-animation hover-lift;
+
+    /* CSS custom property for the buddy color */
+    --buddy-color: #000000;
+
+    /* Desktop: Initial black and white appearance with hover effects */
+    @media (min-width: 768px) {
+      background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+      border: 1px solid #e0e0e0;
+      color: #333333;
+
+      &:hover {
+        background: var(--buddy-color);
+        border-color: var(--buddy-color);
+        color: white;
+      }
+    }
+
+    /* Mobile: Static colored appearance - no animations */
+    @media (max-width: 767px) {
+      background: var(--buddy-color);
+      border: 1px solid var(--buddy-color);
+      color: white;
+      /* Remove hover transform on mobile */
+      &:hover {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+  }
+
+  /* Compact subject badge with smaller padding */
+  .subject-badge-compact {
+    @apply rounded-full text-xs px-2 py-1 capitalize;
+    @apply smooth-animation;
+
+    /* Desktop: Initial gray appearance with hover effects */
+    @media (min-width: 768px) {
+      background-color: #f0f0f0;
+      color: #666666;
+      border: 1px solid #d0d0d0;
+    }
+
+    /* Mobile: Static white semi-transparent appearance */
+    @media (max-width: 767px) {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  /* Desktop hover effect for compact subject badge */
+  @media (min-width: 768px) {
+    .buddy-card-compact:hover .subject-badge-compact {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: white;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  /* Compact bookmark with smaller padding */
+  .buddy-bookmark-compact {
+    @apply px-1.5 py-1.5 rounded-full flex items-center justify-center cursor-pointer;
+    @apply smooth-animation hover-lift;
+    min-width: 28px;
+    min-height: 28px;
+
+    /* Desktop: Initial dark appearance with hover effects */
+    @media (min-width: 768px) {
+      background-color: #494747;
+      border: 1px solid #d0d0d0;
+    }
+
+    /* Mobile: Static white semi-transparent appearance */
+    @media (max-width: 767px) {
+      background-color: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      /* Remove hover transform on mobile */
+      &:hover {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+  }
+
+  /* Desktop hover effect for compact buddy bookmark */
+  @media (min-width: 768px) {
+    .buddy-card-compact:hover .buddy-bookmark-compact {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  /* NEW: Compact delete button styling */
+  .buddy-delete-compact {
+    @apply px-1.5 py-1.5 rounded-full flex items-center justify-center cursor-pointer;
+    @apply smooth-animation hover-lift;
+    min-width: 28px;
+    min-height: 28px;
+
+    /* Desktop: Initial light red appearance with hover effects */
+    @media (min-width: 768px) {
+      background-color: #fee2e2;
+      border: 1px solid #fecaca;
+
+      &:hover {
+        background-color: #ef4444;
+        border-color: #dc2626;
+      }
+    }
+
+    /* Mobile: Static white semi-transparent appearance */
+    @media (max-width: 767px) {
+      background-color: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      /* Remove hover transform on mobile */
+      &:hover {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+  }
+
+  /* Desktop hover effect for compact delete button */
+  @media (min-width: 768px) {
+    .buddy-card-compact:hover .buddy-delete-compact {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  /* NEW: Bookmark icon styling with orange accent */
+  .bookmark-icon {
+    @apply transition-all duration-200;
+
+    /* Default orange color for bookmark */
+    filter: invert(60%) sepia(89%) saturate(1500%) hue-rotate(345deg)
+      brightness(100%) contrast(101%); /* Orange color */
+  }
+
+  /* Desktop: Keep orange on card hover */
+  @media (min-width: 768px) {
+    .buddy-card-compact:hover .bookmark-icon {
+      filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(0deg)
+        brightness(100%) contrast(100%); /* White color */
+    }
+  }
+
+  /* NEW: Clock icon styling to turn white on hover */
+  .clock-icon {
+    @apply transition-all duration-200;
+
+    /* Default dark color */
+    filter: invert(20%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(0%)
+      contrast(100%);
+  }
+
+  /* Desktop: Turn white on card hover */
+  @media (min-width: 768px) {
+    .buddy-card-compact:hover .clock-icon {
+      filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(0deg)
+        brightness(100%) contrast(100%); /* White color */
+    }
+  }
+
+  /* Topic container with scrollable overflow */
+  .topic-container {
+    @apply relative mb-1;
+    max-height: 3.5rem; /* Roughly 2-3 lines of text */
+    overflow: hidden;
+  }
+
+  .topic-text {
+    @apply text-sm leading-relaxed;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    /* For browsers that don't support -webkit-line-clamp */
+    max-height: 3.5rem;
+    line-height: 1.2;
+  }
+
+  /* Scrollable version for very long topics */
+  .topic-container:hover .topic-text {
+    @media (min-width: 768px) {
+      display: block;
+      max-height: 6rem;
+      overflow-y: auto;
+      padding-right: 4px;
+
+      /* Custom scrollbar styling */
+      &::-webkit-scrollbar {
+        width: 3px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.1);
+        border-radius: 2px;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 2px;
+      }
+
+      &::-webkit-scrollbar-thumb:hover {
+        background: rgba(0, 0, 0, 0.5);
+      }
+    }
+  }
+
+  /* Mobile-specific adjustments for topic */
+  @media (max-width: 767px) {
+    .topic-container:hover .topic-text {
+      display: block;
+      max-height: 4rem;
+      overflow-y: auto;
+
+      &::-webkit-scrollbar {
+        width: 2px;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.5);
+      }
+    }
+  }
+
+  /* Animation classes for toast */
+  @keyframes slide-in-from-top {
+    from {
+      transform: translate(-50%, -100%);
+      opacity: 0;
+    }
+    to {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+  }
+
+  .animate-in {
+    animation-fill-mode: both;
+  }
+
+  .slide-in-from-top {
+    animation-name: slide-in-from-top;
+  }
+
+  .duration-300 {
+    animation-duration: 300ms;
+  }
+}
+
+/* Alternative approach: Override existing classes for compact version */
+@layer components {
+  /* Modifier class to make existing call-to-action more compact */
+  .call-to-action-section.compact {
+    @apply px-5 py-6 gap-3;
+  }
+
+  .call-to-action-section.compact h2 {
+    @apply text-xl;
+  }
+
+  .call-to-action-section.compact p {
+    @apply text-sm;
+  }
+
+  .call-to-action-section.compact .call-to-action-badge {
+    @apply px-2.5 py-1 text-sm;
+  }
+
+  .call-to-action-section.compact .btn-new-buddies {
+    @apply px-3 py-2;
+  }
+}
+
+/* Updated compact buddy section */
+.buddy-section-compact {
+  @apply border-2 border-slate-800 w-2/3 max-sm:w-full flex flex-col gap-3 justify-center items-center rounded-lg py-4;
+}
+
+.buddy-avatar-compact {
+  @apply size-[250px] flex items-center justify-center rounded-lg max-sm:size-[100px] mt-2;
+}
+
+.buddy-lottie-compact {
+  @apply size-[250px] max-sm:size-[100px];
+}
+
+/* Updated compact user section */
+.user-section-compact {
+  @apply flex flex-col gap-3 w-1/3 max-sm:w-full;
+}
+
+.user-card {
+  @apply bg-white rounded-xl shadow-md p-4 flex flex-col gap-4 max-sm:flex-row max-sm:items-center;
+}
+
+.user-avatar-compact {
+  @apply flex flex-col gap-2 items-center max-sm:flex-row max-sm:gap-3;
+}
+
+.user-controls {
+  @apply flex flex-col gap-3 max-sm:flex-row max-sm:flex-1 max-sm:justify-end;
+}
+
+.btn-mic-compact {
+  @apply w-12 h-12 rounded-full border-2 border-gray-300 flex items-center justify-center hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-call {
+  @apply rounded-xl py-3 px-6 cursor-pointer transition-colors text-white font-medium text-sm;
+}
+
+/* Updated transcript section */
+.transcript-compact {
+  @apply relative bg-gray-50 rounded-xl p-4 mt-4 overflow-hidden;
+  height: 200px;
+}
+
+.transcript-message {
+  @apply h-full overflow-y-auto space-y-2 pb-4;
+}
+
+.transcript-fade {
+  @apply absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-gray-50 to-transparent pointer-events-none;
+}
